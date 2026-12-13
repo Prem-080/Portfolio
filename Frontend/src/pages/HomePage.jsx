@@ -7,6 +7,8 @@ import {
   SectionBorder,
   Skills,
   Experience,
+  Coding,
+  Achievements,
 } from "../components/index";
 
 function HomePage() {
@@ -19,6 +21,9 @@ function HomePage() {
         </SectionBorder>
         <Skills />
         <Projects />
+        <Coding />
+        <div className="mx-8 border-t border-border lg:mx-12" />
+        <Achievements />
         <Experience />
         <Contact />
       </div>
