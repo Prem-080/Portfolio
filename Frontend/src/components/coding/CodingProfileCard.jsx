@@ -1,11 +1,28 @@
+import { ArrowUpRight, CodeXml } from "lucide-react";
+import CodingStat from "./CodingStat";
+
 export default function CodingProfileCard({ profile }) {
   return (
-    <article className="border border-border rounded-xl p-5">
-      <h3 className="text-xl font-semibold text-foreground">{profile.name}</h3>
-      <p className="text-sm text-muted-foreground mt-1">@{profile.username}</p>
-      <p className="text-sm text-muted-foreground mt-2">{profile.description}</p>
-      <a href={profile.url} target="_blank" rel="noopener noreferrer" className="inline-block mt-4 text-primary hover:underline">
-        View {profile.name} profile ↗
+    <article className="rounded-2xl border border-border p-5">
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <h3 className="text-xl font-semibold text-foreground">{profile.title}</h3>
+          <p className="mt-1 text-muted-foreground">@{profile.username}</p>
+        </div>
+        <CodeXml aria-hidden="true" className="size-7 shrink-0 text-primary" />
+      </div>
+      <dl className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+        {profile.stats.map(stat => <CodingStat key={stat.id} stat={stat} />)}
+      </dl>
+      <a
+        href={profile.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-4 flex min-h-11 items-center justify-center gap-2 rounded-full border border-foreground/20 px-4 py-2 text-center font-semibold text-foreground/80 transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+      >
+        View {profile.name} Profile
+        <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
+        <span className="sr-only"> (opens in a new tab)</span>
       </a>
     </article>
   );

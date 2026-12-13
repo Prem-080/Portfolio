@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
-import { NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 
 function Header() {
   const [active, setActive] = useState("home");
-  const links = ["home", "about", "projects", "experience", "contact"];
+  const links = ["home", "about", "projects", "coding", "achievements", "experience", "contact"];
   const [scrolled, setScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -44,7 +43,7 @@ function Header() {
         </div>
 
         {/* Navigation */}
-        <div className="hidden lg:flex gap-12 ">
+        <div className="hidden lg:flex gap-6 ">
           {links.map((link) => (
             <button
               key={link}
@@ -87,6 +86,7 @@ function Header() {
                     onClick={() => {
                       setActive(link);
                       scrollToSection(link);
+                      setIsOpen(false);
                     }}
                     className={`cursor-pointer relative text-[12px] text-muted-foreground font-medium hover:text-foreground transition-colors tracking-widest ${
                       active == link ? "font-mono" : ""
@@ -109,6 +109,5 @@ function Header() {
     </>
   );
 }
-import { Form } from "react-router-dom";
 
 export default Header;

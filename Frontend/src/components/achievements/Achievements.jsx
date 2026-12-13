@@ -4,10 +4,10 @@ import competitions from "./competitions.json";
 
 export default function Achievements() {
   return (
-    <TerminalSection id="achievements" directory="competitions">
-      <ul className="border-l border-border pl-5 space-y-6">
+    <TerminalSection id="achievements" directory="achievements">
+      <ul>
         {competitions.map(event => (
-          <li key={event.id}><AchievementCard event={event} /></li>
+          <li className="group" key={event.id}><AchievementCard event={event} /></li>
         ))}
       </ul>
     </TerminalSection>
