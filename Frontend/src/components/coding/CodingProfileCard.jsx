@@ -1,5 +1,6 @@
 import { ArrowUpRight, CodeXml } from "lucide-react";
 import CodingStat from "./CodingStat";
+import PlatformButton from "./PlatformButton";
 import useCodolioStats from "./hooks/useCodolioStats";
 
 export default function CodingProfileCard({ profile }) {
@@ -19,6 +20,9 @@ export default function CodingProfileCard({ profile }) {
           <CodingStat key={stat.id} stat={{ ...stat, value: snapshot?.values[stat.id] ?? stat.value }} />
         ))}
       </dl>
+      <nav aria-label="Coding platforms" className="mt-4 flex flex-wrap gap-2.5">
+        {profile.platforms?.map(platform => <PlatformButton key={platform.id} platform={platform} />)}
+      </nav>
       <p className="mt-3 text-xs text-muted-foreground">
         {snapshot ? "Synced with Codolio" : "Saved Codolio stats"}
         {updatedAt && <> · <time dateTime={updatedAt}>{new Date(updatedAt).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</time></>}

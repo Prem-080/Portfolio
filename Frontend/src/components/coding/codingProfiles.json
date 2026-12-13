@@ -22,6 +22,20 @@
         "value": 172
       }
     ],
-    "statsUpdatedAt": "2026-12-13T18:27:43.442947+00:00"
+    "statsUpdatedAt": "2026-12-13T18:27:43.442947+00:00",
+    "platforms": [
+      {
+        "id": "leetcode",
+        "name": "LeetCode",
+        "url": "https://leetcode.com/u/Prem_080/",
+        "logo": "/images/platforms/leetcode.svg"
+      },
+      {
+        "id": "codeforces",
+        "name": "Codeforces",
+        "url": "https://codeforces.com/profile/prem_080",
+        "logo": "/images/platforms/codeforces.svg"
+      }
+    ]
   }
 ]
