@@ -1,7 +1,10 @@
 import { ArrowUpRight, CodeXml } from "lucide-react";
 import CodingStat from "./CodingStat";
+import useCodolioStats from "./hooks/useCodolioStats";
 
 export default function CodingProfileCard({ profile }) {
+  const snapshot = useCodolioStats(profile.username);
+  const updatedAt = snapshot?.fetchedAt ?? profile.statsUpdatedAt;
   return (
     <article className="rounded-2xl border border-border p-5">
       <div className="flex items-center justify-between gap-4">
@@ -12,8 +15,15 @@ export default function CodingProfileCard({ profile }) {
         <CodeXml aria-hidden="true" className="size-7 shrink-0 text-primary" />
       </div>
       <dl className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-        {profile.stats.map(stat => <CodingStat key={stat.id} stat={stat} />)}
+        {profile.stats.map(stat => (
+          <CodingStat key={stat.id} stat={{ ...stat, value: snapshot?.values[stat.id] ?? stat.value }} />
+        ))}
       </dl>
+      <p className="mt-3 text-xs text-muted-foreground">
+        {snapshot ? "Synced with Codolio" : "Saved Codolio stats"}
+        {updatedAt && <> · <time dateTime={updatedAt}>{new Date(updatedAt).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</time></>}
+        <span className="block mt-1">Refreshes every 5 minutes while this page is open.</span>
+      </p>
       <a
         href={profile.url}
         target="_blank"

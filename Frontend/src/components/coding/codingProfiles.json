@@ -6,9 +6,22 @@
     "username": "Prem080",
     "url": "https://codolio.com/profile/Prem080",
     "stats": [
-      { "id": "problems", "label": "Problems solved", "value": null },
-      { "id": "contests", "label": "Contests", "value": null },
-      { "id": "days", "label": "Active days", "value": null }
-    ]
+      {
+        "id": "problems",
+        "label": "Problems solved",
+        "value": 248
+      },
+      {
+        "id": "contests",
+        "label": "Contests",
+        "value": 9
+      },
+      {
+        "id": "days",
+        "label": "Active days",
+        "value": 172
+      }
+    ],
+    "statsUpdatedAt": "2026-12-13T18:27:43.442947+00:00"
   }
 ]
