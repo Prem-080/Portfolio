@@ -19,6 +19,9 @@ import ProjectCard from "./projects/ProjectCard";
 import ContactCard from "./contact/ContactCard";
 import Profile from "./home/Profile";
 
+import Coding from "./coding/Coding";
+import Achievements from "./achievements/Achievements";
+
 export {
     Header,
     Footer,
@@ -39,5 +42,7 @@ export {
     Explorer,
     ProjectCard,
     ContactCard,
-    Profile
+    Profile,
+    Coding,
+    Achievements
 }
