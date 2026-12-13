@@ -2,8 +2,13 @@
   {
     "id": "codolio",
     "name": "Codolio",
+    "title": "Competitive Programming",
     "username": "Prem080",
-    "description": "DSA practice, coding profiles and contest activity.",
-    "url": "https://codolio.com/profile/Prem080"
+    "url": "https://codolio.com/profile/Prem080",
+    "stats": [
+      { "id": "problems", "label": "Problems solved", "value": null },
+      { "id": "contests", "label": "Contests", "value": null },
+      { "id": "days", "label": "Active days", "value": null }
+    ]
   }
 ]

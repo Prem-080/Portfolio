@@ -22,6 +22,7 @@ function HomePage() {
         <Skills />
         <Projects />
         <Coding />
+        <div className="mx-8 border-t border-border lg:mx-12" />
         <Achievements />
         <Experience />
         <Contact />
